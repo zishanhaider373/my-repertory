@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homeo Repertory Search</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; text-align: center; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; margin-bottom: 20px; }
+        input[type="text"] { width: 100%; padding: 15px; font-size: 18px; border: 2px solid #3498db; border-radius: 25px; outline: none; box-sizing: border-box; }
+        #results { margin-top: 20px; text-align: left; }
+        .medicine-card { background: #fff; border-left: 5px solid #27ae60; padding: 15px; margin-bottom: 10px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .medicine-name { font-size: 20px; font-weight: bold; color: #2c3e50; }
+        .symptoms-list { color: #7f8c8d; font-size: 14px; margin-top: 5px; }
+        .no-result { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Homeopathic Repertory Search</h1>
+    <p>Symptom ya Marz ka naam search karein:</p>
+    
+    <input type="text" id="searchInput" onkeyup="searchMedicine()" placeholder="Type symptoms (e.g. Headache, Fever, Dry cough)...">
+
+    <div id="results">
+        </div>
+</div>
+
+
+
+<script>
+    // --- DATABASE: Yahan aap apni medicines add kar sakte hain ---
+    const medicineData = [
+      
+
+{ name: "Aconitum Napellus", symptoms: "achanak bukhar ,bechaini,uljhan,sukhi jild, anxiety, restlessness, dry skin, ,thandi hawa me ana,cold wind exposure" },
+    
+
+{ name: "Belladonna", symptoms: "high fever,,tez bukhar,lal chehra, red face, throbbing headache,tapakne wala sar dard,hathauda marne jaisa sar dard, dilated pupils, sudden onset" },
+ 
+
+ { name: "Bryonia Alba", symptoms: "dry cough, thirst for large amounts, worse by motion, irritability" },
+   
+   
+ { name: "Arnica Montana", symptoms: "soreness, bruising, injury, muscle ache, body pain" },
+    
+
+  { name: "Nux Vomica", symptoms: "indigestion, acidity, constipation, anger, over- eating, sedentary life" },
+   
+   
+  { name: "Rhus Tox", symptoms: "joint pain, restless, better by motion, worse by first movement, rainy weather" }
+    ];
+
+    
+
+
+function searchMedicine() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let resultsDiv = document.getElementById('results');
+        resultsDiv.innerHTML = ''; // Pehle wala saaf karne ke liye
+
+        if (input.length < 2) return; // Jab tak 2 characters na hon, search na kare
+
+        let filtered = medicineData.filter(med => 
+            med.symptoms.toLowerCase().includes(input) || 
+            med.name.toLowerCase().includes(input)
+        );
+
+        if (filtered.length > 0) {
+            filtered.forEach(med => {
+                resultsDiv.innerHTML += `
+                    <div class="medicine-card">
+                        <div class="medicine-name">${med.name}</div>
+                        <div class="symptoms-list"><strong>Symptoms:</strong> ${med.symptoms}</div>
+                    </div>
+                `;
+            });
+        } else {
+            resultsDiv.innerHTML = '<p class="no-result">Koi medicine nahi mili. Baraye meharbani mazeed symptoms check karein.</p>';
+        }
+    }
+</script>
+
+</body>
+</html>
